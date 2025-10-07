@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/clean.sh">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/clean.sh" />
+              <option name="originalContent" value="#!/bin/bash&#10;./gradlew --stop&#10;rm -rf ~/.gradle/caches/&#10;rm -rf .gradle&#10;rm -rf build&#10;rm -rf app/build&#10;./gradlew clean" />
+              <option name="updatedContent" value="#!/bin/bash&#10;./gradlew --stop&#10;rm -rf ~/.gradle/caches/&#10;rm -rf .gradle&#10;rm -rf build&#10;rm -rf app/build&#10;./gradlew clean" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

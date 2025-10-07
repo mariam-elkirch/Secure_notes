@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Debug configuration - trust all certificates for development -->
+    <debug-overrides>
+        <trust-anchors>
+            <!-- Allow user-added certificates in debug builds -->
+            <certificates src="user" />
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+
+    <!-- Development localhost configuration - no certificate pinning for local development -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <!-- Removed certificate pinning for development ease -->
+        <!-- To enable pinning, uncomment the pin-set block and add your certificate hash -->
+        <!--
+        <pin-set expiration="2025-12-31">
+            <pin digest="SHA-256">YOUR_CERTIFICATE_HASH_HERE</pin>
+        </pin-set>
+        -->
+        <trust-anchors>
+            <!-- Trust system and user certificates for development -->
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Production domain configuration (replace with your actual domain) -->
+    <!--
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">your-production-domain.com</domain>
+        <pin-set expiration="2025-12-31">
+            <pin digest="SHA-256">PRODUCTION_CERTIFICATE_HASH_HERE</pin>
+            <pin digest="SHA-256">BACKUP_PRODUCTION_CERTIFICATE_HASH_HERE</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+    -->
+
+    <!-- Default configuration for all other domains -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>
